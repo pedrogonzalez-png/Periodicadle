@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Periodicadle</title>
+    <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body class="modo-facil">
+    <h1>Jogo da Tabela Periódica</h1>
+    <button id="btnToggleModo" style="position: fixed; top: 10px; right: 10px; z-index: 1000;">🌙</button>
+
+    <div id="botoes-modos">
+        <button data-modo="facil">Fácil</button>
+        <button data-modo="medio">Médio</button>
+        <button data-modo="dificil">Difícil</button>
+    </div>
+    <button id="resetar" style="margin-left: 10px; padding: 6px 12px; font-size: 14px; cursor: pointer;">
+        Resetar Jogo
+    </button>
+    <div id="dica"></div>
+    <div id="mensagem"></div>
+
+    <button id="modoDiario">Modo Diário</button>
+    <button id="modoInfinito">Modo Infinito</button>
+
+    <div id="legenda-cores">
+        <h3>Legenda das Cores</h3>
+        <div>
+            <div>
+                <div class="nao-metal"></div> Não metal
+            </div>
+            <div>
+                <div class="gas-nobre"></div> Gás nobre
+            </div>
+            <div>
+                <div class="metal-alcalino"></div> Metal alcalino
+            </div>
+            <div>
+                <div class="metal-alcalino-terroso"></div> Metal alcalino-terroso
+            </div>
+            <div>
+                <div class="metal-de-transicao"></div> Metal de transição
+            </div>
+            <div>
+                <div class="metal-pos-transicao"></div> Metal pós-transição
+            </div>
+            <div>
+                <div class="metaloide"></div> Metalóide
+            </div>
+            <div>
+                <div class="halogenio"></div> Halogênio
+            </div>
+            <div>
+                <div class="lantanideo"></div> Lantanídeo
+            </div>
+            <div>
+                <div class="actinideo"></div> Actinídeo
+            </div>
+        </div>
+    </div>
+
+    <div id="controle">
+        <input id="entrada" type="text" placeholder="Digite símbolo ou nome" />
+        <button id="tentar">Tentar</button>
+        <div id="placar">Acertos: 0 | Erros: 0</div>
+    </div>
+
+    <div id="tabela-periodica"></div>
+
+    <div id="tentativas"></div>
+
+    <script src="./js/script.js"></script>
+</body>
+
+</html>

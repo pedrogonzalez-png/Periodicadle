@@ -1,0 +1,445 @@
+/* --- ESTILO BASE --- */
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #111;
+  color: white;
+}
+
+h1 {
+  margin-top: 10px;
+}
+
+.mode-buttons {
+  margin-bottom: 15px;
+}
+
+button {
+  background: #444;
+  color: white;
+  padding: 8px 15px;
+  margin: 5px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #666;
+}
+
+#tentativas {
+  margin: 20px auto;
+  max-width: 800px;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.celula {
+  padding: 6px 8px;
+  margin: 2px 0;
+  border-radius: 4px;
+  display: inline-block;
+  min-width: 50px;
+  text-align: center;
+  color: white;
+  user-select: none;
+}
+
+.correto {
+  background-color: #4caf50;
+  color: white;
+}
+
+.parcial {
+  background-color: #ffd700;
+}
+
+.errado {
+  background-color: #b22222;
+}
+
+#placar {
+  margin: 15px auto;
+  font-weight: bold;
+  font-size: 18px;
+  max-width: 300px;
+  background: #222;
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid #444;
+}
+
+/* Container da tabela periódica */
+#tabela-periodica {
+  display: grid;
+  grid-template-columns: repeat(18, 40px);
+  grid-auto-rows: 40px;
+  gap: 4px;
+  justify-content: center;
+  margin: 20px auto 30px;
+  max-width: fit-content;
+}
+
+/* Cada célula da tabela - alinha vertical e horizontalmente e com negrito */
+.celula-tabela {
+  border: 1px solid #555;
+  border-radius: 5px;
+  background-color: #222;
+  color: white;
+  font-size: 14px;
+  font-weight: bold; /* negrito como antes */
+  display: flex;
+  justify-content: center; /* horizontal centralizado */
+  align-items: center; /* vertical centralizado */
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* Cores quando o usuário acerta ou erra */
+.celula-tabela.acertou {
+  background-color: #4caf50 !important; /* verde */
+  border-color: #388e3c !important;
+  color: white;
+}
+
+.celula-tabela.errou {
+  background-color: #b22222 !important; /* vermelho escuro */
+  border-color: #8b0000 !important;
+  color: white;
+}
+
+/* Sem elemento - células vazias da tabela */
+.celula-tabela.vazia {
+  background-color: transparent;
+  border: none;
+  cursor: default;
+}
+
+#tabela-periodica {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.celula-tabela {
+  text-align: center;
+  user-select: none;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+#mensagem,
+#dica {
+  max-width: 800px;
+  margin: 0 auto 12px;
+  font-size: 16px;
+  min-height: 24px;
+}
+
+#dica {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+/* Categorias baseadas no nome normalizado */
+.nao-metal {
+  background-color: #4caf50; /* verde */
+}
+
+.gas-nobre {
+  background-color: #2196f3; /* azul */
+}
+
+.metal-alcalino {
+  background-color: #ff5722; /* laranja */
+}
+
+.metal-alcalino-terroso {
+  background-color: #ff9800; /* amarelo escuro */
+}
+
+.metal-de-transicao {
+  background-color: #9c27b0; /* roxo */
+}
+
+.metal-pos-transicao {
+  background-color: #795548; /* marrom */
+}
+
+.metaloide {
+  background-color: #607d8b; /* cinza azulado */
+}
+
+.halogenio {
+  background-color: #f44336; /* vermelho */
+}
+
+.lantanideo {
+  background-color: #3f51b5; /* azul escuro */
+}
+
+.actinideo {
+  background-color: #009688; /* verde azulado */
+}
+
+/* Legenda cores - texto branco no modo escuro */
+#legenda-cores {
+  max-width: 800px;
+  margin: 0 auto 30px;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+#legenda-cores h3 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+#legenda-cores > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+#legenda-cores > div > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#legenda-cores > div > div > div {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+}
+
+/* Responsividade para telas pequenas */
+@media (max-width: 480px) {
+  #legenda-cores > div {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #legenda-cores > div > div {
+    min-width: auto;
+    font-size: 1rem;
+    gap: 10px;
+  }
+
+  #legenda-cores > div > div > div {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+/* ==== MODO CLARO ==== */
+body.modo-claro {
+  background: #f2f2f2;
+  color: #222;
+}
+
+body.modo-claro button {
+  background: #ddd;
+  color: #222;
+}
+
+body.modo-claro button:hover {
+  background: #bbb;
+}
+
+body.modo-claro #placar,
+body.modo-claro #tentativas {
+  background: #e4e4e4;
+  color: #222;
+  border-color: #ccc;
+}
+
+body.modo-claro .celula,
+body.modo-claro .celula-tabela {
+  background-color: #fff;
+  border-color: #ccc;
+  color: inherit; /* não sobrescreve cor das categorias */
+}
+
+/* ==== MODO CLARO ==== */
+body.modo-claro {
+  background: #f2f2f2;
+  color: #222;
+}
+
+body.modo-claro button {
+  background: #ddd;
+  color: #222;
+}
+
+body.modo-claro button:hover {
+  background: #bbb;
+}
+
+body.modo-claro #placar,
+body.modo-claro #tentativas {
+  background: #e4e4e4;
+  color: #222;
+  border-color: #ccc;
+}
+
+body.modo-claro .celula,
+body.modo-claro .celula-tabela {
+  background-color: #fff;
+  border-color: #ccc;
+  color: inherit; /* mantém a cor do texto das categorias */
+}
+
+body.modo-claro .nao-metal {
+  background-color: #4caf50;
+}
+
+body.modo-claro .gas-nobre {
+  background-color: #2196f3;
+}
+
+body.modo-claro .metal-alcalino {
+  background-color: #ff5722;
+}
+
+body.modo-claro .metal-alcalino-terroso {
+  background-color: #ff9800;
+}
+
+body.modo-claro .metal-de-transicao {
+  background-color: #9c27b0;
+}
+
+body.modo-claro .metal-pos-transicao {
+  background-color: #795548;
+}
+
+body.modo-claro .metaloide {
+  background-color: #607d8b;
+}
+
+body.modo-claro .halogenio {
+  background-color: #f44336;
+}
+
+body.modo-claro .lantanideo {
+  background-color: #3f51b5; /* azul médio */
+}
+
+body.modo-claro .actinideo {
+  background-color: #009688; /* verde azulado claro */
+}
+
+/* Cores acerto/erro no modo claro continuam */
+body.modo-claro .celula-tabela.acertou {
+  background-color: #4caf50 !important;
+  border-color: #388e3c !important;
+  color: white;
+}
+
+body.modo-claro .celula-tabela.errou {
+  background-color: #b22222 !important;
+  border-color: #8b0000 !important;
+  color: white;
+}
+
+body.modo-claro .correto {
+  background-color: #4caf50;
+  color: white;
+}
+
+body.modo-claro .errado {
+  background-color: #f44336;
+  color: white;
+}
+
+body.modo-claro #mensagem,
+body.modo-claro #dica {
+  color: #222;
+}
+
+/* Texto das legendas fica preto no modo claro */
+body.modo-claro #legenda-cores {
+  color: #222;
+}
+
+/* Cores acerto/erro no modo claro continuam */
+body.modo-claro .celula-tabela.acertou {
+  background-color: #4caf50 !important;
+  border-color: #388e3c !important;
+  color: white;
+}
+
+body.modo-claro .celula-tabela.errou {
+  background-color: #b22222 !important;
+  border-color: #8b0000 !important;
+  color: white;
+}
+
+body.modo-claro .correto {
+  background-color: #4caf50;
+  color: white;
+}
+
+body.modo-claro .errado {
+  background-color: #f44336;
+  color: white;
+}
+
+body.modo-claro #mensagem,
+body.modo-claro #dica {
+  color: #222;
+}
+
+/* Texto das legendas fica preto no modo claro */
+body.modo-claro #legenda-cores {
+  color: #222;
+}
+/* --- MODO FÁCIL (padrão) --- */
+/* Mantém tudo do seu CSS atual */
+
+/* --- MODO MÉDIO --- */
+/* Remove legenda e cores das categorias da tabela */
+body.modo-medio #legenda-cores {
+  display: none;
+}
+
+body.modo-medio .celula-tabela {
+  background-color: #222 !important; /* fundo padrão */
+  color: white !important; /* texto branco */
+  border-color: #555 !important;
+}
+
+/* Remove as cores das categorias */
+body.modo-medio .nao-metal,
+body.modo-medio .gas-nobre,
+body.modo-medio .metal-alcalino,
+body.modo-medio .metal-alcalino-terroso,
+body.modo-medio .metal-de-transicao,
+body.modo-medio .metal-pos-transicao,
+body.modo-medio .metaloide,
+body.modo-medio .halogenio,
+body.modo-medio .lantanideo,
+body.modo-medio .actinideo {
+  background-color: #222 !important;
+  color: white !important;
+}
+
+/* --- MODO DIFÍCIL --- */
+/* Esconde tabela e legenda, mantém estilo do modo médio */
+body.modo-dificil #tabela-periodica,
+body.modo-dificil #legenda-cores {
+  display: none;
+}
